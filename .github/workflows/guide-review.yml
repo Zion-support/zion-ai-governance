@@ -1,0 +1,14 @@
+name: Governance guide review
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check static guide and Discovery links
+        run: python3 -m unittest -v test_guide.py
