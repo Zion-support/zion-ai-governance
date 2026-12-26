@@ -27,6 +27,7 @@ class GovernanceGuide(unittest.TestCase):
         self.html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.md = (ROOT / "README.md").read_text(encoding="utf-8")
         self.landing = Landing(self.html)
+        self.network_docs = [(ROOT / name).read_text(encoding="utf-8") for name in ("NETWORK.md", "ZION_APP_NETWORK.md")]
 
     def test_free_discovery(self):
         self.assertNotIn("$99", self.html + self.md)
@@ -45,6 +46,10 @@ class GovernanceGuide(unittest.TestCase):
                 self.assertIn(guide, self.landing.hrefs)
                 self.assertIn(guide, self.md)
                 self.assertIn(discovery, self.md)
+                for doc in self.network_docs:
+                    self.assertIn(guide, doc)
+                    self.assertIn(discovery, doc)
+                    self.assertNotIn("Live app:", doc)
 
     def test_internal_targets_and_accessibility(self):
         self.assertEqual(len(self.landing.ids), len(set(self.landing.ids)))
