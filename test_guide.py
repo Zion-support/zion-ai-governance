@@ -1,0 +1,70 @@
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LOCALES = ("en", "pt", "es", "fr", "de")
+FREE = "https://ziontechgroup.com/en/discovery/#dq"
+
+class Landing(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.ids = []
+        self.hrefs = []
+        self.elements = []
+        self.feed(html)
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.elements.append((tag, attrs))
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        if tag == "a" and "href" in attrs:
+            self.hrefs.append(attrs["href"])
+
+class GovernanceGuide(unittest.TestCase):
+    def setUp(self):
+        self.html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.md = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.landing = Landing(self.html)
+
+    def test_free_discovery(self):
+        self.assertNotIn("$99", self.html + self.md)
+        self.assertNotIn("8x214o8NW35l5Xp3hm4ZG0b", self.html + self.md)
+        self.assertGreaterEqual(self.landing.hrefs.count(FREE), 3)
+        self.assertIn(FREE, self.md)
+        for href in self.landing.hrefs:
+            if "/discovery/" in href:
+                self.assertEqual(href, FREE)
+
+    def test_localized_resources(self):
+        for locale in LOCALES:
+            with self.subTest(locale=locale):
+                guide = f"https://ziontechgroup.com/{locale}/ai-governance-checklist/"
+                discovery = f"https://ziontechgroup.com/{locale}/discovery/#dq"
+                self.assertIn(guide, self.landing.hrefs)
+                self.assertIn(guide, self.md)
+                self.assertIn(discovery, self.md)
+
+    def test_internal_targets_and_accessibility(self):
+        self.assertEqual(len(self.landing.ids), len(set(self.landing.ids)))
+        for href in self.landing.hrefs:
+            if href.startswith("#"):
+                self.assertIn(href[1:], self.landing.ids)
+        self.assertIn("#main", self.landing.hrefs)
+        self.assertIn("a:focus-visible", self.html)
+        menu = next(a for tag, a in self.landing.elements if tag == "button" and a.get("class") == "menu")
+        self.assertEqual(menu.get("aria-expanded"), "false")
+        self.assertIn(menu.get("aria-controls"), self.landing.ids)
+        self.assertEqual(menu.get("type"), "button")
+        self.assertIn("setAttribute('aria-expanded'", menu.get("onclick", ""))
+
+    def test_planning_not_compliance_guarantee(self):
+        self.assertIn("does not establish compliance or perform automated audits", self.html)
+        self.assertIn("not legal advice", self.html)
+        self.assertNotIn("Faster audit prep", self.html)
+        self.assertNotIn("Full compliance path", self.html)
+        self.assertNotIn("24/7</strong>", self.html)
+
+if __name__ == "__main__":
+    unittest.main()
