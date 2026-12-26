@@ -4,7 +4,7 @@ AI Model Governance & Compliance Platform satellite site for [Zion Tech Group](h
 
 ## Deployment
 
-This site is deployed via GitHub Pages at `https://ai-governance.ziontechgroup.com/`.
+Configured for GitHub Pages using `https://ai-governance.ziontechgroup.com/`. Availability is not confirmed; use the verified planning guides below while the standalone deployment is checked.
 
 ## Services advertised
 
@@ -19,7 +19,7 @@ This site is deployed via GitHub Pages at `https://ai-governance.ziontechgroup.c
 
 All transactions go through [Zion's main Plans page](https://ziontechgroup.com/en/plans/):
 
-- Discovery $99 — https://buy.stripe.com/8x214o8NW35l5Xp3hm4ZG0b
+- [Free online Discovery](https://ziontechgroup.com/en/discovery/#dq) — initial planning only; paid engagements require separate agreed scope.
 - Consulting $499 — https://buy.stripe.com/4gM14ofck0Xd1H94lq4ZG08
 - Starter $2,500 — https://buy.stripe.com/7sY00k7JScFV99Bf044ZG06
 
@@ -29,11 +29,15 @@ All transactions go through [Zion's main Plans page](https://ziontechgroup.com/e
 - `CNAME` — Custom domain configuration
 - `README.md` — This file
 
-## Related apps
+## Related planning guides
 
-- [IDP](/apps/idp/) — idp.ziontechgroup.com
-- [Cyber AI](/apps/cyber-ai/) — cyber-ai.ziontechgroup.com
-- [Edge AI](/apps/edge-ai/) — edge-ai.ziontechgroup.com
+- English: [Governance checklist](https://ziontechgroup.com/en/ai-governance-checklist/) · [Free Discovery](https://ziontechgroup.com/en/discovery/#dq)
+- Português: [Governance checklist](https://ziontechgroup.com/pt/ai-governance-checklist/) · [Free Discovery](https://ziontechgroup.com/pt/discovery/#dq)
+- Español: [Governance checklist](https://ziontechgroup.com/es/ai-governance-checklist/) · [Free Discovery](https://ziontechgroup.com/es/discovery/#dq)
+- Français: [Governance checklist](https://ziontechgroup.com/fr/ai-governance-checklist/) · [Free Discovery](https://ziontechgroup.com/fr/discovery/#dq)
+- Deutsch: [Governance checklist](https://ziontechgroup.com/de/ai-governance-checklist/) · [Free Discovery](https://ziontechgroup.com/de/discovery/#dq)
+
+Planning material only; no automated audit, compliance determination, certification or system access.
 
 ## Contact
 
