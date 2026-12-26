@@ -12,3 +12,9 @@ jobs:
           persist-credentials: false
       - name: Check static guide and Discovery links
         run: python3 -m unittest -v test_guide.py
+      - name: Install pinned browser test dependency
+        run: python3 -m pip install playwright==1.62.0
+      - name: Install Chromium
+        run: python3 -m playwright install --with-deps chromium
+      - name: Verify keyboard navigation and mobile layout in Chromium
+        run: python3 test_browser.py
