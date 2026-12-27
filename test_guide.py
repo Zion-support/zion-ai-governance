@@ -38,6 +38,28 @@ class GovernanceGuide(unittest.TestCase):
             if "/discovery/" in href:
                 self.assertEqual(href, FREE)
 
+    def test_published_paid_plan_links_and_scope(self):
+        plans = "https://ziontechgroup.com/en/plans/"
+        consulting = "https://buy.stripe.com/4gM14ofck0Xd1H94lq4ZG08"
+        starter = "https://buy.stripe.com/eVqcN6fck5dtfxZdW04ZR26"
+        paid_links = [href for href in self.landing.hrefs if href.startswith("https://buy.stripe.com/")]
+        self.assertCountEqual(paid_links, [consulting, starter])
+        self.assertIn(plans, self.landing.hrefs)
+        for href in (plans, consulting, starter):
+            self.assertIn(href, self.md)
+        for doc in (self.html, self.md, *self.network_docs):
+            for obsolete in ("$99", "8x214o8NW35l5Xp3hm4ZG0b", "ZG06"):
+                self.assertNotIn(obsolete, doc)
+        for obsolete in ("Full governance review", "1 compliance framework"):
+            self.assertNotIn(obsolete, self.html + self.md)
+        self.assertIn("<li>Strategy</li><li>Roadmap</li><li>3 sessions</li>", self.html)
+        self.assertIn("<li>1 automation</li><li>30 days support</li>", self.html)
+        self.assertEqual(self.html.count("<li>Scope agreed with the team</li>"), 2)
+        self.assertIn("Consulting $499 USD", self.md)
+        self.assertIn("Starter $2,500 USD", self.md)
+        for doc in (self.html, self.md):
+            self.assertIn("automatic governance review or legal certification", doc)
+
     def test_localized_resources(self):
         for locale in LOCALES:
             with self.subTest(locale=locale):

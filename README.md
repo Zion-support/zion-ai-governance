@@ -17,11 +17,11 @@ Configured for GitHub Pages using `https://ai-governance.ziontechgroup.com/`. Av
 
 ## Commercial links
 
-All transactions go through [Zion's main Plans page](https://ziontechgroup.com/en/plans/):
+For published USD prices, terms and payment options, see [Zion's main Plans page](https://ziontechgroup.com/en/plans/). Paid scope is confirmed separately with the team; neither package includes an automatic governance review or legal certification.
 
 - [Free online Discovery](https://ziontechgroup.com/en/discovery/#dq) — initial planning only; paid engagements require separate agreed scope.
-- Consulting $499 — https://buy.stripe.com/4gM14ofck0Xd1H94lq4ZG08
-- Starter $2,500 — https://buy.stripe.com/7sY00k7JScFV99Bf044ZG06
+- Consulting $499 USD — strategy, roadmap and 3 sessions; scope agreed with the team — https://buy.stripe.com/4gM14ofck0Xd1H94lq4ZG08
+- Starter $2,500 USD — 1 automation and 30 days support; scope agreed with the team — https://buy.stripe.com/eVqcN6fck5dtfxZdW04ZR26
 
 ## Structure
 
